@@ -1,11 +1,13 @@
-<script setup></script>
+<script setup>
+import Header from "./components/layout/Header.vue";
+import Main from "./components/layout/Main.vue";
+import Footer from "./components/layout/Footer.vue";
+</script>
 
 <template>
-  <h1 class="bg-black/20">You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <Header />
+  <Main />
+  <Footer />
 </template>
 
 <style scoped></style>

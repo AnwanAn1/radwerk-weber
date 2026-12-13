@@ -1,5 +1,9 @@
-<script setup></script>
+<script setup>
+import TimelinePoint from "./TimelinePoint.vue";
+</script>
 
-<template></template>
+<template>
+  <TimelinePoint />
+</template>
 
 <style scoped></style>
