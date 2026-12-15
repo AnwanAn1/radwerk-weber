@@ -13,12 +13,12 @@ defineProps(["quiz"]);
 </script>
 
 <template>
-  <div class="bg-black/20 px-3 py-5 lg:p-10 rounded-xl flex flex-col gap-5 lg:gap-10">
+  <div class="flex flex-col gap-5 rounded-xl bg-black/20 px-3 py-5 lg:gap-10 lg:p-10">
     <h4>{{ quiz.question }}</h4>
     <div class="flex flex-col gap-3 md:flex-row">
       <button
         v-for="(answer, index) in quiz.answers"
-        class="border border-black/20 py-2 px-3 rounded-sm w-full"
+        class="w-full rounded-sm border border-black/20 px-3 py-2"
         :class="{
           'hover:bg-terrakotta/20': !answerSelected,
           'bg-terrakotta': answerSelected && index === quiz.correctAnswer,

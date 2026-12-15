@@ -98,9 +98,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="sticky bottom-0 bg-linear-to-t from-creme/70 from-40% to-creme/0 z-1">
+  <div class="from-creme/70 to-creme/0 sticky bottom-0 z-1 bg-linear-to-t from-40%">
     <div ref="timelineContainer" class="w-full overflow-x-auto scroll-smooth">
-      <div ref="timeline" class="relative h-30 flex flex-col justify-center min-w-225">
+      <div ref="timeline" class="relative flex h-30 min-w-225 flex-col justify-center">
         <!-- Fahrrad -->
         <div :style="bikePosition" class="absolute top-0 -translate-x-1/2">
           <svg
@@ -117,7 +117,7 @@ onMounted(() => {
           </svg>
         </div>
         <!-- Fahrradweg/Zeitleiste -->
-        <div class="w-full pl-6 flex items-center gap-1.5">
+        <div class="flex w-full items-center gap-1.5 pl-6">
           <TimelinePoint
             v-for="(year, index) in years"
             :href="`#ms${index + 1}`"
@@ -127,7 +127,7 @@ onMounted(() => {
             {{ year }}
           </TimelinePoint>
           <!-- Kurzer Strich am Ende -->
-          <div class="h-0.5 bg-winered-dark w-6"></div>
+          <div class="bg-winered-dark h-0.5 w-6"></div>
         </div>
       </div>
     </div>

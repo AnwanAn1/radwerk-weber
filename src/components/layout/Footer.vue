@@ -1,18 +1,18 @@
 <script setup></script>
 
 <template>
-  <footer class="h-125 pt-50 bg-winered-dark">
+  <footer class="bg-winered-dark h-125 pt-50">
     <div class="flex justify-center">
       <form id="newsletter">
-        <p class="font-[geist] text-[20px] font-medium text-terrakotta">Newsletter</p>
+        <p class="text-terrakotta font-[geist] text-[20px] font-medium">Newsletter</p>
         <div class="flex gap-2">
           <input
-            class="border font-[geist] text-[16px] text-terrakotta"
+            class="text-terrakotta border font-[geist] text-[16px]"
             id="email"
             type="text"
             placeholder="E-Mail eingeben"
           />
-          <button class="w-10 h-10">
+          <button class="h-10 w-10">
             <svg
               width="29"
               height="22"

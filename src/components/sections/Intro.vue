@@ -1,9 +1,9 @@
 <script setup></script>
 
 <template>
-  <div class="relative w-full h-184 xl:h-211">
+  <div class="relative h-184 w-full xl:h-211">
     <video
-      class="w-full h-full object-cover"
+      class="h-full w-full object-cover"
       autoplay
       muted
       loop
@@ -11,17 +11,17 @@
     >
       <source src="/videos/rad_intro.webm" type="video/webm" />
     </video>
-    <h1 class="absolute bottom-0 w-full text-right py-10 px-3 md:px-10">Unsere Geschichte</h1>
+    <h1 class="absolute bottom-0 w-full px-3 py-10 text-right md:px-10">Unsere Geschichte</h1>
   </div>
 
-  <div class="py-10 px-10 grid grid-cols-1 gap-2.5 lg:grid lg:grid-cols-2 items-end lg:gap-10">
+  <div class="grid grid-cols-1 items-end gap-2.5 px-10 py-10 lg:grid lg:grid-cols-2 lg:gap-10">
     <img class="animate-edges lg:order-2" src="/images/intro/werkstatt_alt.jpg" />
     <h2 class="text-right lg:order-1 lg:py-10">von der kleinen Reparatur<wbr />werkstatt</h2>
   </div>
 
   <div class="relative h-250 xl:h-full">
     <img class="animate-edges h-full w-full object-cover" src="/images/intro/werkstatt_neu.jpg" />
-    <div class="absolute inset-x-0 bottom-0 text-right py-10 px-3 md:grid grid-cols-4 gap-5">
+    <div class="absolute inset-x-0 bottom-0 grid-cols-4 gap-5 px-3 py-10 text-right md:grid">
       <h1 class="col-span-3 col-start-2 text-right md:text-left">
         zum modernem Fahrradfach<wbr />geschäft
       </h1>

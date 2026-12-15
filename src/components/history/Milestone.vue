@@ -9,9 +9,9 @@ defineProps(["milestone"]);
       <h2 class="milestone-year">{{ milestone.year }}</h2>
     </div>
 
-    <div class="md:grid md:grid-cols-2 gap-5">
+    <div class="gap-5 md:grid md:grid-cols-2">
       <img
-        class="py-3.5 md:py-0 row-span-2 md:aspect-5/3 w-full object-cover self-end origin-center md:origin-left"
+        class="row-span-2 w-full origin-center self-end object-cover py-3.5 md:aspect-5/3 md:origin-left md:py-0"
         v-bind:src="milestone.image"
       />
       <h3 class="pb-2.5 md:pb-0">{{ milestone.title }}</h3>
