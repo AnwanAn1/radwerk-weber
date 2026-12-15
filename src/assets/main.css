@@ -1,8 +1,17 @@
-@import url("https://fonts.googleapis.com/css?family=Geist");
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist";
+  src: url("./Geist-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-salbeigruen: #9caf88;
+  --font-sans: "Geist", sans-serif;
+
+  --color-sage-green: #9caf88;
   --color-creme: #f3f0e7;
   --color-terrakotta: #ff7700;
   --color-winered: #b30000;
@@ -11,7 +20,7 @@
 
 @layer base {
   body {
-    @apply font-[Geist] wrap-break-word bg-creme;
+    @apply font-sans bg-creme;
   }
   h1 {
     @apply text-terrakotta font-semibold text-[60px]/[116%] xl:text-[100px]/[116%];
