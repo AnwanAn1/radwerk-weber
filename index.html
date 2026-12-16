@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="" class="scroll-smooth">
+<html lang="de" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/icons/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Radwerk Weber - Geschichte</title>
+
+    <!-- Internes CSS für Preloader, damit dieser bereits vor dem Laden von Tailwind funktioniert -->
     <style>
-      /* Inline-CSS, damit der Preloader sofort greift, noch bevor Tailwind lädt */
+      /* Gestaltung und Positionierung des Preloader-Containers */
       #preloader {
         position: fixed;
         inset: 0;
@@ -15,20 +18,23 @@
         align-items: center;
         justify-content: center;
         z-index: 9999;
+        /* fade-out-Animation*/
         transition:
           opacity 0.5s ease,
           visibility 0.5s ease;
       }
-      #preloader.is-hidden {
+      /* Zustand des Preloaders, nachdem die Seite geladen wurde */
+      .is-hidden {
         opacity: 0;
         visibility: hidden;
-        pointer-events: none;
       }
-      .loader-wheel {
-        width: 100px;
-        height: 100px;
-        animation: spin 1s linear infinite;
+      /* Größe und Animation des Ladesymbols */
+      #preloader-wheel {
+        width: 200px;
+        height: 200px;
+        animation: spin 2s linear infinite;
       }
+      /* definiert Rotationsanimation für Ladesymbol */
       @keyframes spin {
         to {
           transform: rotate(360deg);
@@ -37,11 +43,14 @@
     </style>
   </head>
   <body>
+    <!-- Preloader wird während des Ladens der Website angezeigt -->
     <div id="preloader">
-      <img class="loader-wheel" src="/icons/wheel.svg" />
+      <img id="preloader-wheel" src="/icons/wheel.svg" />
     </div>
-
+    <!-- Einbindung der Vue-Anwendung -->
     <div id="app"></div>
+
+    <!-- JavaScript-Einstiegspunkt der Vue-Anwendung -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -5,15 +5,25 @@ import Footer from "./components/layout/Footer.vue";
 
 import { onMounted } from "vue";
 
-onMounted(() => {
-  const hidePreloader = () => {
-    const loader = document.getElementById("preloader");
-    if (!loader) return;
-    loader.classList.add("is-hidden");
-    setTimeout(() => loader.remove(), 400);
-  };
+// Funktion zum Entfernen des Preloader-Elements aus dem DOM
+function hidePreloader() {
+  // sucht nach dem Preloader-Element
+  const preloader = document.getElementById("preloader");
 
-  // Prüfen, ob die Seite schon fertig geladen ist, sonst auf 'load' warten
+  // Funktion bricht ab, falls Element nicht mehr existiert; zum Vermeiden von Fehlern
+  if (!preloader) return;
+
+  // fügt die Klasse "is-hidden" zum Preloader-Element hinzu (für fade-out-Animation)
+  preloader.classList.add("is-hidden");
+
+  // nach 500 ms (Animationsende) wird das Preloader-Element aus dem DOM entfernt
+  setTimeout(() => preloader.remove(), 500);
+}
+
+onMounted(() => {
+  // prüft, ob die Seite bereits fertig geladen ist:
+  // - falls ja, wird hidePreloader() direkt aufgerufen
+  // - falls nein, wartet erst ein EventListener darauf, dass die Seite vollständig geladen ist
   if (document.readyState === "complete") {
     hidePreloader();
   } else {
