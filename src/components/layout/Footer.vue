@@ -1,13 +1,13 @@
 <script setup></script>
 
 <template>
-  <footer class="bg-winered-dark h-125 pt-50">
-    <div class="flex justify-center">
-      <form id="newsletter">
-        <p class="text-terrakotta font-[geist] text-[20px] font-medium">Newsletter</p>
-        <div class="flex gap-2">
+  <footer class="bg-winered-dark flex h-125 flex-col gap-10 px-10 pt-50 md:flex-row">
+    <div class="flex justify-center md:w-1/2">
+      <form id="newsletter" class="w-full">
+        <p class="text-terrakotta text-[20px] font-medium">Newsletter</p>
+        <div class="flex w-full gap-2">
           <input
-            class="text-terrakotta border font-[geist] text-[16px]"
+            class="text-terrakotta w-full border p-2.5 text-[16px]"
             id="email"
             type="text"
             placeholder="E-Mail eingeben"
@@ -30,13 +30,17 @@
       </form>
     </div>
 
-    <div class="flex justify-between px-10 py-10">
-      <nav>
+    <div class="flex w-full justify-between gap-5 md:w-1/2 md:justify-end">
+      <nav class="md:item-end md:text-right">
         <p class="text-terrakotta"><a href="index.html">Datenschutz</a></p>
         <p class="text-terrakotta"><a href="index.html">Impressum</a></p>
         <p class="text-terrakotta"><a href="index.html">Kontakt</a></p>
       </nav>
-      <img width="60" height="60" src="/icons/instagram.svg" />
+
+      <div class="flex gap-4">
+        <a href="index.html"><img width="60" height="60" src="/icons/instagram.svg" /></a>
+        <a href="index.html"><img width="60" height="60" src="/icons/facebook.svg" /></a>
+      </div>
     </div>
   </footer>
 </template>
