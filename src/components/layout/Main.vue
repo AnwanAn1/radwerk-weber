@@ -5,7 +5,7 @@ import History from "../sections/History.vue";
 
 <template>
   <main>
-    <!-- Platzhalter für Navbar -->
+    <!-- Platzhalter für Header -->
     <div class="h-28.75 sm:h-36.25"></div>
 
     <Intro />
