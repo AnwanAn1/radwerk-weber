@@ -20,21 +20,48 @@
 
 @layer base {
   body {
-    @apply font-sans bg-creme;
+    @apply bg-creme font-sans;
   }
   h1 {
-    @apply text-terrakotta font-semibold text-[60px]/[116%] xl:text-[100px]/[116%];
+    @apply text-terrakotta text-[60px]/[116%] font-semibold xl:text-[100px]/[116%];
   }
   h2 {
-    @apply text-winered-dark font-semibold text-[40px]/[116%] xl:text-[60px]/[116%];
+    @apply text-winered-dark text-[40px]/[116%] font-semibold xl:text-[60px]/[116%];
   }
   h3 {
-    @apply text-winered-dark font-normal text-[30px]/[116%] xl:text-[50px]/[116%];
+    @apply text-winered-dark text-[30px]/[116%] font-normal xl:text-[50px]/[116%];
   }
   h4 {
-    @apply text-winered-dark font-normal text-[25px]/[116%] xl:text-[35px]/[116%];
+    @apply text-winered-dark text-[25px]/[116%] font-normal xl:text-[35px]/[116%];
   }
   p {
-    @apply text-black font-normal text-[16px]/[130%] xl:text-[20px]/[130%];
+    @apply text-[16px]/[130%] font-normal text-black xl:text-[20px]/[130%];
+  }
+}
+
+@layer components {
+  /* Scrollgesteuerte Animation der Bildecken und -skalierung beim Eintritt in Viewport*/
+  .animate-edges {
+    animation: round-edges linear forwards;
+    animation-timeline: view();
+    animation-range: 0% contain 100%;
+  }
+  @keyframes round-edges {
+    from {
+      border-radius: 50px;
+      scale: 0.8;
+    }
+    to {
+      border-radius: 0;
+      scale: 1;
+    }
+  }
+  /* Deaktivierung der Animationen bei vorhandener Nutzereinstellung */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-edges {
+      animation: none;
+      scale: 1;
+      border-radius: 0;
+    }
   }
 }

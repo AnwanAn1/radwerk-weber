@@ -9,6 +9,7 @@ import History from "../sections/History.vue";
     <div class="h-28.75 sm:h-36.25"></div>
 
     <Intro />
+
     <History />
   </main>
 </template>

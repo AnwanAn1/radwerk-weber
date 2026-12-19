@@ -45,24 +45,6 @@
 </template>
 
 <style lang="css" scoped>
-/* Scrollgesteuerte Animation der Bildecken und -skalierung beim Eintritt in Viewport*/
-.animate-edges {
-  animation: round-edges linear forwards;
-  animation-timeline: view();
-  animation-range: 0% contain 100%;
-}
-
-@keyframes round-edges {
-  from {
-    border-radius: 50px;
-    scale: 0.8;
-  }
-  to {
-    border-radius: 0;
-    scale: 1;
-  }
-}
-
 /* Scrollgesteuertes Einblenden der Überschrift */
 .appear {
   opacity: 0;
@@ -74,17 +56,6 @@
 @keyframes appear {
   to {
     opacity: 1;
-  }
-}
-
-/* Deaktivierung der Animationen bei vorhandener Nutzereinstellung */
-@media (prefers-reduced-motion: reduce) {
-  .animate-edges,
-  .appear {
-    animation: none;
-    opacity: 1;
-    scale: 1;
-    border-radius: 0;
   }
 }
 </style>

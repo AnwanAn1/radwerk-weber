@@ -1,8 +1,12 @@
 <script setup>
-defineProps(["milestone"]);
+defineProps({
+  milestone: {
+    type: Object,
+    required: true,
+  },
+});
 </script>
 
-<!-- breakpoint 768px - md -->
 <template>
   <div :class="{ 'milestone pt-[15%]': milestone.year }" class="overflow-x-clip">
     <div class="md:pb-5">
@@ -11,8 +15,9 @@ defineProps(["milestone"]);
 
     <div class="gap-5 md:grid md:grid-cols-2">
       <img
-        class="row-span-2 w-full origin-center self-end object-cover py-3.5 md:aspect-5/3 md:origin-left md:py-0"
-        v-bind:src="milestone.image"
+        class="animate-edges row-span-2 w-full origin-center self-end object-cover py-3.5 md:aspect-5/3 md:origin-left md:py-0"
+        :src="milestone.image.path"
+        :alt="milestone.image.alt"
       />
       <h3 class="pb-2.5 md:pb-0">{{ milestone.title }}</h3>
       <p class="self-end">{{ milestone.text }}</p>
@@ -20,7 +25,7 @@ defineProps(["milestone"]);
   </div>
 </template>
 
-<style lang="css" scoped>
+<style scoped>
 .milestone-year {
   scale: 4;
   transform-origin: left bottom;
@@ -31,25 +36,17 @@ defineProps(["milestone"]);
 }
 
 @keyframes scaling-down {
-  0% {
+  from {
     scale: 4;
   }
-  100% {
+  to {
     scale: 1;
   }
 }
-img {
-  animation: round-edges linear forwards;
-  animation-timeline: view();
-  animation-range: 0% contain 100%;
-}
-@keyframes round-edges {
-  0% {
-    border-radius: 60px;
-    scale: 0.8;
-  }
-  100% {
-    border-radius: 0;
+
+@media (prefers-reduced-motion: reduce) {
+  .milestone-year {
+    animation: none;
     scale: 1;
   }
 }
