@@ -1,31 +1,46 @@
 <script setup>
-import { ref, onMounted, useTemplateRef } from "vue";
+import { ref, onMounted, onUnmounted, useTemplateRef } from "vue";
 import TimelinePoint from "./TimelinePoint.vue";
 
+// horizontale Positionen der Zeitpunkte und vertikale Positionen der Meilensteine
 const pointPositions = ref([]);
 const milestonePositions = ref([]);
+
+// Referenzen auf die Timeline und den scrollbaren Container
 const timeline = useTemplateRef("timeline");
 const timelineContainer = useTemplateRef("timelineContainer");
-const bikePosition = ref(null);
-const activePoint = ref(0);
-const years = ref([1989, 1994, 2006, 2013, 2019, 2026]);
 
+// Position des Fahrrad-Icons
+const bikePosition = ref(null);
+
+// aktuell aktiver Zeitpunkt
+const activePoint = ref(0);
+
+// Jahre der einzelnen Meilensteine
+const years = [1989, 1994, 2006, 2013, 2019, 2026];
+
+// ResizeObserver zur Überwachung von Größenveränderungen
+let resizeObserver;
+
+// ermittelt aktuelle Positionen aller Zeitpunkte und Meilensteine
 function getPositions() {
   pointPositions.value = getPointPositions();
   milestonePositions.value = getMilestonePositions();
 }
 
+// ermittelt horizontale Positionen der Zeitpunkte in Prozent
 function getPointPositions() {
-  const points = timeline.value.querySelectorAll(".point");
   const timelineRect = timeline.value.getBoundingClientRect();
-
+  const points = timeline.value.querySelectorAll(".point");
   const pointsRects = Array.from(points).map((point) => point.getBoundingClientRect());
 
+  // bestimmt Mittelpunkt jedes Zeitpunkts relativ zum Zeitstrahl
   return pointsRects.map((pointRect) => {
     return ((pointRect.x - timelineRect.x + 0.5 * pointRect.width) * 100) / timelineRect.width;
   });
 }
 
+// ermittelt vertikalen Positionen der Meilensteine relativ zum Dokumentanfang
 function getMilestonePositions() {
   const milestones = document.querySelectorAll(".milestone");
   const milestonesRects = Array.from(milestones).map((milestone) =>
@@ -37,8 +52,11 @@ function getMilestonePositions() {
   });
 }
 
+// scrollt ausgewählten Zeitpunkt horizontal in die Mitte des sichtbaren Bereichs
 function scrollHorizontal(index) {
   const container = timelineContainer.value;
+
+  // Berechnung der Zielposition unter Berücksichtigung der Containerbreite
   const targetPosition =
     pointPositions.value[index] - (container.clientWidth * 100) / container.scrollWidth / 2;
 
@@ -48,60 +66,106 @@ function scrollHorizontal(index) {
   });
 }
 
+// reagiert auf vertikale Scrollbewegung und aktualisiert Position des Fahrrad-Icons auf dem Zeitstrahl
 function handleScroll() {
+  // Ermittlung der aktuellen Scrollposition (mit Offset von 1)
   const scrollY = window.scrollY + 1;
+
+  // Zwischenspeicher für ermittelte Positionen
   const msPositions = milestonePositions.value;
   const pPositions = pointPositions.value;
 
+  let index = 0;
+
+  // Bestimmung des aktiven Zeitpunkts auf der Timeline anhand der vertikalen Scrollposition
   for (let i = 0; i < msPositions.length; i++) {
     if (scrollY >= msPositions[i]) {
-      activePoint.value = i;
+      index = i;
+    } else {
+      break;
     }
   }
 
-  if (activePoint.value >= 1) {
-    scrollHorizontal(activePoint.value);
+  // bei Wechsel Aktualisierung des aktiven Zeitpunkts im Zeitstrahl
+  if (activePoint.value !== index) {
+    activePoint.value = index;
+
+    // horizontales Verschieben des aktiven Zeitpunkts in den sichtbaren Bereich
+    if (index >= 1) {
+      scrollHorizontal(index);
+    }
   }
 
+  // Zeitstrahl horizontal verschieben
+  if (index >= 1) {
+    scrollHorizontal(index);
+  }
+
+  // Berechnung der Fahrradposition
+
+  // Fahrrad bleibt vor erstem Meilenstein am Anfang des Zeitstrahls
   if (scrollY <= msPositions[0]) {
     bikePosition.value = { left: `${pPositions[0]}%` };
     return;
   }
-
+  // Fahrrad bleibt nach letztem Meilenstein am Ende des Zeitstrahls
   if (scrollY >= msPositions[msPositions.length - 1]) {
     bikePosition.value = { left: `${pPositions[pPositions.length - 1]}%` };
     return;
   }
 
+  // Interpolation der Fahrradposition zwischen zwei Meilensteinen
   for (let i = 0; i < msPositions.length - 1; i++) {
     if (scrollY >= msPositions[i] && scrollY < msPositions[i + 1]) {
+      // Ermittlung des Fortschritts zwischen den beiden Meilensteinen (0 bis 1)
       const progress = (scrollY - msPositions[i]) / (msPositions[i + 1] - msPositions[i]);
+
+      // Berrechnung der entsprechenden horizontalen Position des Fahrrads
       const position = pPositions[i] + progress * (pPositions[i + 1] - pPositions[i]);
+
       bikePosition.value = { left: `${position}%` };
       break;
     }
   }
 }
 
+// nach Einbinden der Komponente
 onMounted(() => {
-  const resizeObserver = new ResizeObserver(() => {
+  // Neuberechnung der Positionen und Aktualisierung des Zeitstrahls bei Größenänderungen
+  resizeObserver = new ResizeObserver(() => {
     getPositions();
     handleScroll();
   });
+
+  // Überwachung des main-Bereichs auf Größenänderungen
   resizeObserver.observe(document.querySelector("main"));
+
+  // initiale Positionsberechnung und Aktualisierung
   getPositions();
   handleScroll();
 
-  window.addEventListener("scroll", handleScroll);
+  // Event-Listener für Scroll- und Resize-Events
+  window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("resize", getPositions);
+});
+
+// Entfernung von resizeObserver und Event-Listener bei Entfernugn der Komponente
+onUnmounted(() => {
+  resizeObserver.disconnect();
+
+  window.removeEventListener("scroll", handleScroll);
+  window.removeEventListener("resize", getPositions);
 });
 </script>
 
 <template>
+  <!-- Zeitstrahl am unteren Bildschirmrand fixiert; mit transparentem Farbverlauf -->
   <div class="from-creme/70 to-creme/0 sticky bottom-0 z-1 bg-linear-to-t from-40%">
+    <!-- Zeitstrahl horizontal scrollbar machen -->
     <div ref="timelineContainer" class="w-full overflow-x-auto scroll-smooth">
+      <!-- Mindestbreite und relative Positionierung für Fahrrad-Symbol -->
       <div ref="timeline" class="relative flex h-30 min-w-225 flex-col justify-center">
-        <!-- Fahrrad -->
+        <!-- Fahrrad-Icon, horizontale Position wird dynamisch anhand Scrollfortschritt angepasst -->
         <div :style="bikePosition" class="absolute top-0 -translate-x-1/2">
           <svg
             width="61"
@@ -116,10 +180,13 @@ onMounted(() => {
             />
           </svg>
         </div>
-        <!-- Fahrradweg/Zeitleiste -->
+
+        <!-- Fahrradweg/Zeitstrahl mit einzelnen Zeitpunkten -->
         <div class="flex w-full items-center gap-1.5 pl-6">
+          <!-- für jedes Jahr wird Timeline-Punkt erzeugt; aktive Zeitpunkt wird hervorgehoben-->
           <TimelinePoint
             v-for="(year, index) in years"
+            :key="year"
             :href="`#ms${index + 1}`"
             :isActive="activePoint === index"
             :lastElement="index + 1 === years.length"
