@@ -1,5 +1,5 @@
 <script setup>
-defineProps({
+const props = defineProps({
   milestone: {
     type: Object,
     required: true,
