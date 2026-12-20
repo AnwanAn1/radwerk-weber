@@ -56,7 +56,7 @@
       scale: 1;
     }
   }
-  /* Deaktivierung der Animationen bei vorhandener Nutzereinstellung */
+  /* Deaktivierung der Animationen bei entsprechender Nutzereinstellung */
   @media (prefers-reduced-motion: reduce) {
     .animate-edges {
       animation: none;

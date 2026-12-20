@@ -9,11 +9,13 @@ defineProps({
 
 <template>
   <div :class="{ 'milestone pt-[15%]': milestone.year }" class="overflow-x-clip">
+    <!-- Jahreszahl -->
     <div class="md:pb-5">
       <h2 class="milestone-year">{{ milestone.year }}</h2>
     </div>
 
-    <div class="gap-5 md:grid md:grid-cols-2">
+    <!-- Bild und Beschreibung -->
+    <div class="md:grid md:grid-cols-2 md:gap-5">
       <img
         class="animate-edges row-span-2 w-full origin-center self-end object-cover py-3.5 md:aspect-5/3 md:origin-left md:py-0"
         :src="milestone.image.path"
@@ -26,6 +28,7 @@ defineProps({
 </template>
 
 <style scoped>
+/* Scroll-Animation der Jahreszahl */
 .milestone-year {
   scale: 4;
   transform-origin: left bottom;
@@ -44,6 +47,7 @@ defineProps({
   }
 }
 
+/* Deaktivierung der Animation bei entsprechender Nutzereinstellung */
 @media (prefers-reduced-motion: reduce) {
   .milestone-year {
     animation: none;
