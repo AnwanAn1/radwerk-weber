@@ -12,7 +12,7 @@ const selectedAnswer = ref(null);
 </script>
 
 <template>
-  <div class="flex flex-col gap-5 rounded-xl bg-black/20 px-3 py-5 lg:gap-10 lg:p-10">
+  <div class="bg-beige flex flex-col gap-5 rounded-xl px-3 py-5 lg:gap-10 lg:p-10">
     <!-- Quizfrage -->
     <h4>{{ quiz.question }}</h4>
 

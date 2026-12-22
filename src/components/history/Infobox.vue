@@ -18,7 +18,7 @@ const activeInfo = computed(() =>
 </script>
 
 <template>
-  <div class="rounded-xl bg-black/20 px-3 py-5 lg:p-10">
+  <div class="bg-beige rounded-xl px-3 py-5 lg:p-10">
     <!-- Überschrift der Infobox -->
     <h3 class="pb-5">{{ infobox.title }}</h3>
 

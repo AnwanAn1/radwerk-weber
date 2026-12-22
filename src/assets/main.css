@@ -11,11 +11,12 @@
 @theme {
   --font-sans: "Geist", sans-serif;
 
-  --color-sage-green: #9caf88;
   --color-creme: #f3f0e7;
-  --color-terrakotta: #ff7700;
-  --color-winered: #b30000;
   --color-winered-dark: #550000;
+  --color-terrakotta: #ff7700;
+  --color-beige: #e9e0c9;
+  --color-winered: #b30000;
+  --color-sage-green: #9caf88;
 }
 
 @layer base {
