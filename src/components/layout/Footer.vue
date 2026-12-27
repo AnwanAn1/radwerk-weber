@@ -20,7 +20,7 @@
           />
 
           <!-- Anmelde-Button -->
-          <button type="submit" class="h-10 w-10" aria-label="Newsletter abonnieren">
+          <button type="submit" class="h-10 w-10 cursor-pointer" aria-label="Newsletter abonnieren">
             <!-- Pfeil-Icon -->
             <svg width="29" height="22" aria-hidden="true">
               <path
@@ -54,4 +54,4 @@
   </footer>
 </template>
 
-<style lang="css" scoped></style>
+<style scoped></style>

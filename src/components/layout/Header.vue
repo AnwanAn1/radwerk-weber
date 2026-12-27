@@ -57,10 +57,10 @@ onUnmounted(() => {
   <Transition name="navbar">
     <header v-if="!navbarHidden" class="bg-creme fixed top-0 left-0 z-2 w-full">
       <!-- Navbar -->
-      <nav class="flex items-center justify-between px-4 py-6 sm:px-10">
+      <nav class="flex items-center justify-between px-4 py-6 xl:px-10">
         <a class="flex items-center gap-3" href="index.html">
-          <img src="/icons/logo.svg" alt="Logo Radwerk Weber" class="h-15 sm:h-22.5" />
-          <span class="text-winered-dark text-[22px] sm:text-[32px]">
+          <img src="/icons/logo.svg" alt="Logo Radwerk Weber" class="h-15 xl:h-22.5" />
+          <span class="text-winered-dark text-[22px] xl:text-[32px]">
             Radwerk<br />
             Weber
           </span>
@@ -87,7 +87,7 @@ onUnmounted(() => {
             <!-- dynamische Ausgabe der Navigationspunkte-->
             <li
               v-for="item in listItems"
-              class="text-winered-dark hover:text-terrakotta text-[22px]/[116%] sm:text-[32px]/[116%]"
+              class="text-winered-dark hover:text-terrakotta text-[22px]/[116%] xl:text-[32px]/[116%]"
             >
               <a href="index.html">{{ item }}</a>
             </li>
@@ -98,7 +98,7 @@ onUnmounted(() => {
   </Transition>
 </template>
 
-<style lang="css" scoped>
+<style scoped>
 /* Navbar ein- und ausblenden */
 .navbar-enter-active,
 .navbar-leave-active {

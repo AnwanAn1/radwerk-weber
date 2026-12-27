@@ -14,11 +14,11 @@
     >
       <source src="/videos/rad_intro.webm" type="video/webm" />
     </video>
-    <h1 class="absolute bottom-0 w-full px-3 py-10 text-right md:px-10">Unsere Geschichte</h1>
+    <h1 class="absolute bottom-0 w-full px-3 py-10 text-right xl:px-10">Unsere Geschichte</h1>
   </div>
 
   <!-- Abschnitt mit historischem Werkstattbild und Überschrift -->
-  <div class="grid grid-cols-1 items-end gap-2.5 px-10 py-10 lg:grid lg:grid-cols-2 lg:gap-10">
+  <div class="grid grid-cols-1 items-end gap-2.5 px-10 py-10 lg:grid-cols-2 lg:gap-10">
     <img
       class="animate-edges lg:order-2"
       src="/images/intro/werkstatt_alt.jpg"
@@ -34,8 +34,8 @@
       src="/images/intro/werkstatt_neu.jpg"
       alt="Bild des heutigen Fahrradgeschäfts"
     />
-    <div class="absolute inset-x-0 bottom-0 grid-cols-4 gap-5 px-3 py-10 text-right md:grid">
-      <h1 class="col-span-3 col-start-2 text-right md:text-left">
+    <div class="absolute inset-x-0 bottom-0 grid-cols-4 gap-5 px-3 py-10 text-right xl:grid">
+      <h1 class="col-span-3 col-start-2 text-right xl:text-left">
         zum modernen Fahrradfach<wbr />geschäft
       </h1>
     </div>
