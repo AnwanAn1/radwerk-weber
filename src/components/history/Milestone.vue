@@ -17,7 +17,7 @@ const props = defineProps({
     <!-- Bild und Beschreibung -->
     <div class="md:grid md:grid-cols-2 md:gap-5">
       <img
-        class="animate-edges row-span-2 w-full origin-center self-end object-cover py-3.5 md:aspect-5/3 md:origin-left md:py-0"
+        class="animate-edges origin-center self-end object-cover py-3.5 md:row-span-2 md:aspect-5/3 md:origin-left md:py-0"
         :src="milestone.image.path"
         :alt="milestone.image.alt"
       />
@@ -35,7 +35,7 @@ const props = defineProps({
 
   animation: scaling-down linear forwards;
   animation-timeline: view();
-  animation-range: 30% 80%;
+  animation-range: 30% contain 80%;
 }
 
 @keyframes scaling-down {

@@ -5,15 +5,21 @@
   <div class="relative h-184 w-full xl:h-211">
     <video
       class="h-full w-full object-cover"
+      id="intro-video"
       autoplay
       muted
       loop
       playsinline
-      poster="/videos/rad_intro_fallback.png"
+      poster="/videos/rad_intro_fallback.webp"
       aria-hidden="true"
     >
       <source src="/videos/rad_intro.webm" type="video/webm" />
     </video>
+    <img
+      id="intro-fallback"
+      class="hidden h-full w-full object-cover"
+      src="/videos/rad_intro_fallback.webp"
+    />
     <h1 class="absolute bottom-0 w-full px-3 py-10 text-right xl:px-10">Unsere Geschichte</h1>
   </div>
 
@@ -21,7 +27,7 @@
   <div class="grid grid-cols-1 items-end gap-2.5 px-10 py-10 lg:grid-cols-2 lg:gap-10">
     <img
       class="animate-edges lg:order-2"
-      src="/images/intro/werkstatt_alt.jpg"
+      src="/images/intro/werkstatt_alt.webp"
       alt="Bild der ursprünglichen Fahrradwerkstatt"
     />
     <h2 class="text-right lg:order-1 lg:py-10">von der kleinen Reparatur<wbr />werkstatt</h2>
@@ -31,7 +37,7 @@
   <div class="relative h-250 xl:h-full">
     <img
       class="animate-edges h-full w-full object-cover"
-      src="/images/intro/werkstatt_neu.jpg"
+      src="/images/intro/werkstatt_neu.webp"
       alt="Bild des heutigen Fahrradgeschäfts"
     />
     <div class="absolute inset-x-0 bottom-0 grid-cols-4 gap-5 px-3 py-10 text-right xl:grid">
@@ -56,6 +62,15 @@
 @keyframes appear {
   to {
     opacity: 1;
+  }
+}
+/* Anzeige des Fallback-Bildes statt Video bei entsprechender Nutzereinstellung */
+@media (prefers-reduced-motion: reduce) {
+  #intro-video {
+    display: none;
+  }
+  #intro-fallback {
+    display: block;
   }
 }
 </style>

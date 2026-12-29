@@ -2,7 +2,7 @@ export default {
   1989_0: {
     year: 1989,
     image: {
-      path: "/images/milestones/1989_thomas.jpg",
+      path: "/images/milestones/1989_thomas.webp",
       alt: "Thomas Weber in seiner alten Werkstatt bei der Arbeit",
     },
     title: "Die Anfänge",
@@ -12,7 +12,7 @@ export default {
   1994_0: {
     year: 1994,
     image: {
-      path: "/images/milestones/1994_laden.jpg",
+      path: "/images/milestones/1994_laden.webp",
       alt: "Außenansicht des Fahrradladen nach dem Umzug",
     },
     title: "Ein neuer Standort",
@@ -22,7 +22,7 @@ export default {
   1994_1: {
     year: null,
     image: {
-      path: "/images/milestones/1994_sabine.jpg",
+      path: "/images/milestones/1994_sabine.webp",
       alt: "Sabine Weber sitzt vor dem Computer im Büro des Fahrradladens",
     },
     title: null,
@@ -32,7 +32,7 @@ export default {
   1994_2: {
     year: null,
     image: {
-      path: "/images/milestones/1994_thomas.jpg",
+      path: "/images/milestones/1994_thomas.webp",
       alt: "Thomas Weber repariert ein Fahrrad",
     },
     title: null,
@@ -42,7 +42,7 @@ export default {
   2006_0: {
     year: 2006,
     image: {
-      path: "/images/milestones/2006_anna.jpg",
+      path: "/images/milestones/2006_anna.webp",
       alt: "Anna Weber am Laptop im Fahrradladen",
     },
     title: "Frischer Wind",
@@ -52,7 +52,7 @@ export default {
   2013_0: {
     year: 2013,
     image: {
-      path: "/images/milestones/2013_ebike.jpg",
+      path: "/images/milestones/2013_ebike.webp",
       alt: "Schwarzes E-Bike in hügeliger Landschaft",
     },
     title: "Neue Wege auf zwei Rädern",
@@ -62,7 +62,7 @@ export default {
   2013_1: {
     year: null,
     image: {
-      path: "/images/milestones/2013_ebikes.jpg",
+      path: "/images/milestones/2013_ebikes.webp",
       alt: "E-Bike-Sortiment von Radwerk Weber",
     },
     title: null,
@@ -72,7 +72,7 @@ export default {
   2019_0: {
     year: 2019,
     image: {
-      path: "/images/milestones/2019_leihrad.jpg",
+      path: "/images/milestones/2019_leihrad.webp",
       alt: "Leihräder der Stadt Lindenfeld",
     },
     title: "Mobilität im Wandel",
@@ -82,7 +82,7 @@ export default {
   2026_0: {
     year: 2026,
     image: {
-      path: "/images/milestones/2026_laden.jpg",
+      path: "/images/milestones/2026_laden.webp",
       alt: "Verkäufer berät zwei Kunden im Fahrradgeschäft",
     },
     title: "Tradition trifft Moderne",

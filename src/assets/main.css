@@ -45,7 +45,7 @@
   .animate-edges {
     animation: round-edges linear forwards;
     animation-timeline: view();
-    animation-range: 0% contain 100%;
+    animation-range: 0% contain 80%;
   }
   @keyframes round-edges {
     from {
