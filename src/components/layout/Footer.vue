@@ -34,7 +34,7 @@
     </div>
 
     <!-- Footer-Navigation und Social-Media-Links -->
-    <div class="flex w-full justify-between gap-5 md:w-1/2 md:justify-end">
+    <div class="flex w-full items-center justify-between gap-5 md:w-1/2 md:justify-end">
       <nav class="md:text-right" aria-label="Footer-Navigation">
         <p class="text-terrakotta"><a href="index.html">Datenschutz</a></p>
         <p class="text-terrakotta"><a href="index.html">Impressum</a></p>

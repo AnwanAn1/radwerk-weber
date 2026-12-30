@@ -160,7 +160,7 @@ onUnmounted(() => {
 
 <template>
   <!-- Zeitstrahl am unteren Bildschirmrand fixiert; mit transparentem Farbverlauf -->
-  <div class="from-creme/70 to-creme/0 sticky bottom-0 z-1 bg-linear-to-t from-40%">
+  <div class="from-creme/70 to-creme/0 sticky bottom-0 z-1 my-10 bg-linear-to-t from-40%">
     <!-- Zeitstrahl horizontal scrollbar machen -->
     <div ref="timelineContainer" class="w-full overflow-x-auto scroll-smooth">
       <!-- Mindestbreite und relative Positionierung für Fahrrad-Symbol -->
