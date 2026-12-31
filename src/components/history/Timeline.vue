@@ -56,7 +56,7 @@ function getMilestonePositions() {
 function scrollHorizontal(index) {
   const container = timelineContainer.value;
 
-  // Berechnung der Zielposition unter Berücksichtigung der Containerbreite
+  // Berechnung der Zielposition in Prozent unter Berücksichtigung der Containerbreite
   const targetPosition =
     pointPositions.value[index] - (container.clientWidth * 100) / container.scrollWidth / 2;
 
@@ -94,11 +94,6 @@ function handleScroll() {
     if (index >= 1) {
       scrollHorizontal(index);
     }
-  }
-
-  // Zeitstrahl horizontal verschieben
-  if (index >= 1) {
-    scrollHorizontal(index);
   }
 
   // Berechnung der Fahrradposition
